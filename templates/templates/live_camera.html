@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Live AI Camera</title>
+
+    <style>
+
+        body{
+            background:#111;
+            text-align:center;
+            font-family:Arial;
+            color:white;
+        }
+
+        h1{
+            margin-top:30px;
+            font-size:50px;
+        }
+
+        img{
+            width:900px;
+            margin-top:30px;
+            border-radius:20px;
+            border:5px solid #00ff88;
+        }
+
+        a{
+            display:inline-block;
+            margin-top:30px;
+            padding:15px 30px;
+            background:#2f63e0;
+            color:white;
+            text-decoration:none;
+            border-radius:10px;
+            font-size:20px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Live AI Attendance Camera</h1>
+
+    <img src="{{ url_for('video_feed') }}">
+
+    <br>
+
+    <a href="/attendance">
+        Back to Dashboard
+    </a>
+
+</body>
+
+</html>

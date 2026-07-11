@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>AI Attendance Dashboard</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial;
+        }
+
+        body{
+            display:flex;
+            background:#f3f3f3;
+        }
+
+        /* =========================
+           SIDEBAR
+        ========================== */
+
+        .sidebar{
+            width:260px;
+            height:100vh;
+            background:#071739;
+            color:white;
+            padding:40px 30px;
+            position:fixed;
+        }
+
+        .sidebar h1{
+            font-size:28px;
+            margin-bottom:50px;
+            line-height:40px;
+        }
+
+        .sidebar ul{
+            list-style:none;
+        }
+
+        .sidebar ul li{
+            margin:30px 0;
+        }
+
+        .sidebar ul li a{
+            color:white;
+            text-decoration:none;
+            font-size:20px;
+        }
+
+        /* =========================
+           MAIN CONTENT
+        ========================== */
+
+        .main{
+            margin-left:260px;
+            width:100%;
+            padding:40px;
+        }
+
+        .main h1{
+            font-size:70px;
+            margin-bottom:40px;
+            font-weight:bold;
+        }
+
+        /* =========================
+           CARDS
+        ========================== */
+
+        .cards{
+            display:flex;
+            gap:30px;
+            margin-bottom:40px;
+        }
+
+        .card{
+            flex:1;
+            padding:40px;
+            border-radius:25px;
+            color:white;
+        }
+
+        .blue{
+            background:#2f63e0;
+        }
+
+        .green{
+            background:#18a942;
+        }
+
+        .red{
+            background:#ea174b;
+        }
+
+        .card h2{
+            font-size:65px;
+            margin-bottom:20px;
+        }
+
+        .card p{
+            font-size:22px;
+        }
+
+        /* =========================
+           BUTTON
+        ========================== */
+
+        .scan-btn{
+            display:inline-block;
+            margin-bottom:40px;
+        }
+
+        .scan-btn button{
+            padding:18px 40px;
+            border:none;
+            border-radius:15px;
+            background:#2f63e0;
+            color:white;
+            font-size:22px;
+            cursor:pointer;
+        }
+
+        .scan-btn button:hover{
+            background:#1d4fc7;
+        }
+
+        /* =========================
+           ANALYTICS
+        ========================== */
+
+        .analytics-box{
+            background:white;
+            padding:30px;
+            border-radius:25px;
+            margin-bottom:40px;
+        }
+
+        .analytics-box h2{
+            margin-bottom:20px;
+            font-size:30px;
+        }
+
+        .student-row{
+            display:flex;
+            justify-content:space-between;
+            padding:15px 0;
+            border-bottom:1px solid #ddd;
+            font-size:22px;
+        }
+
+        /* =========================
+           SEARCH
+        ========================== */
+
+        .search-box{
+            margin:20px 0;
+        }
+
+        .search-box input{
+            width:320px;
+            padding:14px;
+            border:none;
+            border-radius:12px;
+            font-size:18px;
+            outline:none;
+        }
+
+        /* =========================
+           TABLE
+        ========================== */
+
+        .table-box{
+            background:white;
+            padding:30px;
+            border-radius:25px;
+        }
+
+        .table-box h2{
+            font-size:32px;
+            margin-bottom:20px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        table th{
+            background:#182746;
+            color:white;
+            padding:20px;
+            font-size:22px;
+        }
+
+        table td{
+            padding:20px;
+            text-align:center;
+            border-bottom:1px solid #ddd;
+            font-size:20px;
+        }
+
+        .status{
+            background:#18a942;
+            color:white;
+            padding:8px 18px;
+            border-radius:12px;
+            display:inline-block;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+    <div class="sidebar">
+
+        <h1>Smart<br>Attendance</h1>
+
+        <ul>
+            <li><a href="/attendance">Dashboard</a></li>
+            <li><a href="#">Attendance Records</a></li>
+            <li><a href="#">Analytics</a></li>
+            <li><a href="#">Reports</a></li>
+            <li><a href="/add_student">Add Student</a></li>
+        </ul>
+
+    </div>
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+    <div class="main">
+
+        <h1>AI Attendance Dashboard</h1>
+
+        <!-- =========================
+             CARDS
+        ========================== -->
+
+        <div class="cards">
+
+            <div class="card blue">
+                <h2>{{ total_attendance }}</h2>
+                <p>Total Attendance</p>
+            </div>
+
+            <div class="card green">
+                <h2>{{ present_students }}</h2>
+                <p>Present Students</p>
+            </div>
+
+            <div class="card red">
+                <h2>{{ absent_students }}</h2>
+                <p>Absent Students</p>
+            </div>
+
+        </div>
+
+        <!-- =========================
+             BUTTON
+        ========================== -->
+
+        <div class="scan-btn">
+
+            <form action="/start_scan" method="POST">
+                <button type="submit">
+                    Start Attendance Scan
+                </button>
+            </form>
+
+        </div>
+
+        <!-- =========================
+             ANALYTICS
+        ========================== -->
+
+        <div class="analytics-box">
+
+            <h2>Top Active Students</h2>
+
+            {% for student, count in top_students %}
+
+            <div class="student-row">
+                <span>{{ student }}</span>
+                <span>{{ count }} scans</span>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- =========================
+             TABLE
+        ========================== -->
+
+        <div class="table-box">
+
+            <h2>Attendance Records</h2>
+
+            <!-- SEARCH -->
+
+            <div class="search-box">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search student..."
+                    onkeyup="searchStudent()"
+                >
+
+            </div>
+
+            <table id="attendanceTable">
+
+                <tr>
+                    <th>Name</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                </tr>
+
+                {% for record in records %}
+
+                <tr>
+                    <td>{{ record[0] }}</td>
+                    <td>{{ record[1] }}</td>
+                    <td>{{ record[2] }}</td>
+                    <td>
+                        <span class="status">
+                            {{ record[3] }}
+                        </span>
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+         SEARCH SCRIPT
+    ========================== -->
+
+    <script>
+
+        function searchStudent() {
+
+            let input = document.getElementById("searchInput");
+
+            let filter = input.value.toLowerCase();
+
+            let table = document.getElementById("attendanceTable");
+
+            let tr = table.getElementsByTagName("tr");
+
+            for (let i = 1; i < tr.length; i++) {
+
+                let td = tr[i].getElementsByTagName("td")[0];
+
+                if (td) {
+
+                    let txtValue = td.textContent || td.innerText;
+
+                    if (txtValue.toLowerCase().indexOf(filter) > -1) {
+
+                        tr[i].style.display = "";
+
+                    } else {
+
+                        tr[i].style.display = "none";
+                    }
+                }
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>

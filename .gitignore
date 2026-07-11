@@ -1,0 +1,39 @@
+# Virtual environments
+venv/
+ai_env/
+.env/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# macOS
+.DS_Store
+
+# Environment variables / secrets
+.env
+*.env
+
+# Local databases
+*.db
+instance/
+
+# Generated attendance files
+attendance.csv
+attendance.xlsx
+
+# Face embeddings
+face_embeddings.pkl
+
+# Logs
+logs/
+*.log
+
+# Uploads and generated reports
+uploads/
+reports/
+
+# IDE
+.vscode/
+.idea/
